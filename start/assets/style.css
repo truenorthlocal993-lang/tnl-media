@@ -75,3 +75,12 @@ h1 span{color:var(--amb)}
 .toc{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}.toc a{margin:0;padding:8px 12px;border:1px solid var(--line);border-radius:99px;background:var(--card);font-size:14px;opacity:1}
 .foot{margin-top:40px;padding:28px 0 40px;border-top:1px solid var(--line);color:var(--mut);text-align:center}
 .foot .brand{font-weight:600;color:var(--tx)}.foot .small{font-size:13px;max-width:44em;margin:8px auto 0}
+.chal{margin:26px 0 8px;border-radius:18px;padding:2px;background:linear-gradient(120deg,#28aaff,#7a5cff 45%,#ff7a1a)}
+.chal-in{display:grid;grid-template-columns:1fr 240px;gap:18px;align-items:center;background:radial-gradient(circle at 0 30%,rgba(40,170,255,.18),transparent 55%),radial-gradient(circle at 100% 70%,rgba(255,122,26,.2),transparent 55%),#0a0e1a;border-radius:16px;padding:22px}
+.chal-k{margin:0 0 6px;font:15px Anton,Impact,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#ffcc40}
+.chal h2{font-size:clamp(30px,6vw,46px)}.chal h2 span{color:#ff7a1a}
+.chal-l{margin:8px 0 10px;color:#e9dfd1}
+.chal-steps{margin:0 0 10px;padding-left:20px}.chal-steps li{margin:6px 0;color:#d9d2c6}.chal-steps b{color:#fff}.chal strong{color:#ffcc40}
+.chal-wk{margin:6px 0;color:#c4cee4;font-size:15px}.chal-wk b{color:#fff}
+.chal-badge{width:100%;max-width:240px;height:auto;justify-self:center;filter:drop-shadow(0 8px 28px rgba(255,204,64,.3))}
+@media(max-width:700px){.chal-in{grid-template-columns:1fr}.chal-badge{max-width:180px;grid-row:1}}
