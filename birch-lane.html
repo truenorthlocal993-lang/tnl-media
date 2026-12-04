@@ -87,7 +87,7 @@ footer{padding:36px 6vw;color:#93a1b8;font-size:13px;background:#05080e}
 #end h2{font:800 clamp(36px,5vw,72px) Manrope;letter-spacing:-.04em;margin:0}#end p{color:#9fb3d1;font-size:16px}
 @media (max-width:860px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.nav nav{display:none}#tech{justify-self:start}}
 @media (prefers-reduced-motion:reduce){.kt,#phone{display:none}}
-</style></head><body class="intro">
+</style><style>@media (max-width:600px){html body .nav{top:44px;background:rgba(11,18,32,.9)}html body .btn.hot{white-space:nowrap;padding:10px 14px;font-size:14px}}</style></head><body class="intro">
 <div class="demo">Sample website by True North Local for a fictional business. Not a real company. Photos: Unsplash.</div>
 <div id="stage">
 <div class="shot" id="s1"></div><div class="shot" id="s2"></div><div class="shot" id="s3"></div>
@@ -126,7 +126,7 @@ footer{padding:36px 6vw;color:#93a1b8;font-size:13px;background:#05080e}
 </div></section>
 <footer>Birch Lane Heating &amp; Air is a sample business. Photos: Unsplash (stock, not real staff). Site design by True North Local · truenorthlocalhq.com</footer>
 </div>
-<div id="modal" role="dialog" aria-label="Book a visit"><div class="box"><div id="pick"><h3>Book a visit</h3><p>Pick a time. We'll text to confirm.</p>
+<div id="modal" role="dialog" aria-label="Book a visit"><div class="box" id="book"><div id="pick"><h3>Book a visit</h3><p>Pick a time. We'll text to confirm.</p>
 <div class="slots"><button class="slot" type="button">Tonight 7:30</button><button class="slot" type="button" id="s2b">Tonight 9:00</button><button class="slot" type="button">Tomorrow 8:00</button><button class="slot" type="button">Tomorrow 10:30</button></div>
 <button class="btn hot" type="button" id="confirm">Confirm booking</button></div>
 <div id="done"><div class="ok">✓</div><b>You're booked.</b>Tonight 9:00 · Dan R. (sample booking)</div></div></div>

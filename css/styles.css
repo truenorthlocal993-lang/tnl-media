@@ -234,7 +234,7 @@ h1, h2, h3, h4 {
 }
 body.menu-open .drawer { transform: translateX(0); }
 body.menu-open .drawer-backdrop { display: block; }
-.drawer nav { display: grid; gap: 4px; margin-top: 24px; }
+.drawer nav { display: grid; gap: 4px; margin-top: 64px; }
 .drawer nav a {
   color: #e2e8f0;
   text-decoration: none;
