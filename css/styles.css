@@ -50,7 +50,7 @@ h1, h2, h3, h4 {
 
 /* View transitions */
 @view-transition { navigation: auto; }
-.brand { view-transition-name: wordmark; }
+.top .brand { view-transition-name: wordmark; }
 ::view-transition-old(root) { animation: vt-fade 0.28s ease both; }
 ::view-transition-new(root) { animation: vt-fade 0.32s ease both reverse; }
 @keyframes vt-fade { from { opacity: 1; } to { opacity: 0; } }
