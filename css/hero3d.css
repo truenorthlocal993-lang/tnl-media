@@ -1,0 +1,64 @@
+/* TNL 3D hero preview v2 (PRIVATE). One still plumber phone (the live hero's own sample),
+   one calm depth layer: slight static perspective + a thin device side edge + soft shadow.
+   No bob, drift, parallax or cursor tilt. Only motion: one 1 s fade-in on load. */
+
+.hero-visual .s3{
+  --pw:320px;                 /* phone width, desktop >=1280 */
+  --ry:-5deg; --rx:2deg;      /* static depth angle */
+  position:relative;width:100%;max-width:560px;margin:0 auto;
+  display:flex;flex-direction:column;align-items:flex-start;
+}
+.s3-stage{position:relative;width:var(--pw);perspective:1100px;perspective-origin:50% 40%}
+.s3-device{position:relative;transform:rotateY(var(--ry)) rotateX(var(--rx));transform-style:preserve-3d}
+.s3 .pv{display:block}
+.s3 .ph{max-width:none;width:100%;margin:0;
+  /* thin right-hand side edge = device thickness, plus the original soft drop shadow */
+  box-shadow:2px 0 0 #1c2536,4px 1px 0 #141b2a,6px 2px 0 #0c111c,0 30px 70px rgba(0,0,0,.5)}
+
+/* soft cast shadow on the backdrop, offset down-right; static */
+.s3-stage::before{content:"";position:absolute;left:6%;right:-8%;top:5%;bottom:-2%;border-radius:48px;
+  background:rgba(0,0,0,.5);filter:blur(36px);transform:translate(22px,28px);z-index:-1;pointer-events:none}
+
+/* caption */
+.s3-cap{margin:22px 0 0;width:var(--pw);font:500 13px/1.4 var(--sans,Inter,sans-serif);letter-spacing:.04em;color:#aab4c6;text-align:center}
+
+/* desktop: phone sits on the left of the right column, like the live plumber phone */
+@media (min-width:961px){
+  .s3-stage,.s3-cap{margin-left:clamp(0px,2vw,24px)}
+}
+/* narrower desktops: scale the whole phone down (zoom keeps layout) so it ends above the
+   floating "Ask about prices" button with room to spare */
+@media (min-width:961px) and (max-width:1279px){
+  .s3-stage{zoom:.84}
+  .s3-cap{width:calc(var(--pw)*.84)}
+}
+
+/* one soft 1 s fade-in on load, nothing else moves */
+@media (prefers-reduced-motion:no-preference){
+  .hero-visual .s3{animation:s3fade 1s ease-out both}
+}
+@keyframes s3fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.hero-visual .s3{animation:none!important;opacity:1}}
+
+/* phones/tablets: single phone on the LEFT, clear of the fixed Contact button (bottom-right) */
+@media (max-width:960px){
+  .hero-visual .s3{--pw:min(58vw,250px);max-width:520px}
+  .s3-stage,.s3-cap{margin-left:4px}
+  /* keep the sample's top-bar name "True North Local" fully readable on small phones */
+  .s3 .ph-top{padding:12px}
+  .s3 .ph-top b{font-size:12px}
+  .s3 .ph-top i{font-size:10px;padding:5px 8px}
+}
+
+/* v3 (HT recheck): at >=1280 keep the caption clear of the "Ask about prices" hint (>=32px) */
+@media (min-width:1280px){
+  .s3-cap{width:calc(var(--pw) - 60px);margin-left:calc(clamp(0px,2vw,24px) + 10px)}
+}
+/* v3: small phones - full "Sample Plumbing" name, "Call now" on one line */
+@media (max-width:400px){
+  .s3 .ph-top{padding:10px 9px;gap:6px}
+  .s3 .ph-top b{font-size:11px;white-space:nowrap}
+  .s3 .ph-top i{white-space:nowrap;flex:none;padding:4px 7px}
+}
+@media (min-width:1280px){.s3-cap{width:calc(var(--pw) - 72px);margin-left:calc(clamp(0px,2vw,24px) + 12px)}}
+@media (max-width:340px){.s3 .ph-top b{font-size:10px;letter-spacing:-.01em}.s3 .ph-top{padding:9px 7px}}
