@@ -1,6 +1,6 @@
-/* TNL 3D hero preview v2 (PRIVATE). One still plumber phone (the live hero's own sample),
-   one calm depth layer: slight static perspective + a thin device side edge + soft shadow.
-   No bob, drift, parallax or cursor tilt. Only motion: one 1 s fade-in on load. */
+/* TNL scroll-turn hero v8 (PREVIEW). The phone pins and turns sideways, zooming into the example site as the page scrolls (reverses on scroll up).
+   Portrait phones (w<700, h>=600) get a zoom-only variant; landscape phones and short screens stay static. Only transform/opacity/filter animate.
+   Keyframes and ranges are written by js/hero3d.js; see scroll-turn-kit/README.md. No glare, bob, drift, parallax or cursor tilt. */
 
 .hero-visual .s3{
   --pw:320px;                 /* phone width, desktop >=1280 */
@@ -63,30 +63,136 @@
 @media (min-width:1280px){.s3-cap{width:calc(var(--pw) - 72px);margin-left:calc(clamp(0px,2vw,24px) + 12px)}}
 @media (max-width:340px){.s3 .ph-top b{font-size:10px;letter-spacing:-.01em}.s3 .ph-top{padding:9px 7px}}
 
-/* v6 (PREVIEW ONLY): one-time settle, Human Touch v6 spec (Dec 8, 2026). No loop, no @property, no overshoot.
-   Desktop (>=961px, phone visible on load): after the 1 s fade-in the phone settles from
-   translateY(5px) rotateY(-11deg) rotateX(2deg) scale(.98) to rest (rotateY -5deg, scale 1) over 1.6 s,
-   cubic-bezier(.22,.61,.36,1), fill both. The cast shadow settles from translate(50px,50px) scale(.98).
-   Phones/tablets (<=960px): the hero phone starts below the fold, so CSS alone shows the rest pose.
-   js/hero3d.js adds .s3-armed (holds the start pose, below the fold) and then .s3-in once the phone is
-   ~30% visible, which runs the same settle once. No JS, JS failure or reduced motion = rest pose. */
-@keyframes s3settle6{
-  from{transform:translateY(5px) rotateY(-11deg) rotateX(2deg) scale(.98)}
-  to{transform:translateY(0) rotateY(-5deg) rotateX(2deg) scale(1)}
+/* ===== v7 (PREVIEW ONLY, Dec 8, 2026): scroll-linked turn. Replaces the v6d one-time settle.
+   As the visitor scrolls through the pinned hero the phone turns sideways (portrait -> landscape, 90deg), straightens to
+   face the viewer and grows until the example fills the screen. Scrolling back reverses it.
+   HOW IT RUNS: js/hero3d.js builds a scroll track (sticky pin), measures the end pose, and writes @keyframes
+   (s3-tf-*) with the eased path baked in. This file wires those keyframes to the page scroll with
+   `animation-timeline: scroll(root)` (all transform/opacity = compositor, no scroll listener). Browsers without scroll-driven
+   animations get the same values from a small rAF handler in the JS. Reduced motion / no JS / no track = rest pose (= v3).
+   Research basis: /workspace/team-brain/notes/3d-scroll-research.md ===== */
+
+.s3 .ph{position:relative}
+.s3-land{display:none}
+
+/* scroll tracks (wrappers added by js/hero3d.js only when motion is allowed) */
+.s3-track{position:relative;min-width:0}
+.s3-spacer{height:var(--s3-spacer,70vh);pointer-events:none}
+html.s3-zoom .s3-spacer{height:var(--s3-spacer,45vh)}
+html.s3v7 section.hero,html.s3v7 section.hero.hero-2{overflow:visible!important;overflow-x:visible!important;overflow-y:visible!important}
+@media (min-width:961px){
+  html.s3v7 .s3-track{height:calc(100vh + 70vh)}
+  html.s3v7 section.hero{position:sticky;top:var(--nav-h,68px)}
 }
-@keyframes s3shadowsettle6{
-  from{transform:translate(50px,50px) scale(.98)}
-  to{transform:translate(22px,28px) scale(1)}
+@media (max-width:960px){
+  html.s3v7 .hero-visual{position:sticky;top:var(--nav-h,68px)}
 }
-@media (prefers-reduced-motion:no-preference) and (min-width:961px){
-  .s3-device{animation:s3settle6 1.6s cubic-bezier(.22,.61,.36,1) 1s both}
-  .s3-stage::before{animation:s3shadowsettle6 1.6s cubic-bezier(.22,.61,.36,1) 1s both}
+
+/* layers that only exist while the scroll motion runs. At rest every one of them is invisible (0 px change vs v3). */
+html.s3v7 .s3-stage{transform-origin:50% 50%}
+html.s3v7 .s3-stage::before{opacity:var(--s3-sh,1)}
+/* lighting: one 1px edge-light ring (Linear-style hairline frame), invisible at rest. The v7 glare sweep was removed (Human Touch P3-1). */
+.s3-device::after{content:"";position:absolute;inset:0;border-radius:38px;pointer-events:none;opacity:0;
+  box-shadow:0 0 0 1px rgba(255,255,255,.09),0 0 0 2px rgba(255,255,255,.025)}
+html.s3v7 .s3-device::after{opacity:var(--s3-ring,0)}
+
+/* screens: the portrait screen turns WITH the phone; at p=.925 (phone ~88.5deg) it hands over in one frame to the landscape
+   layout of the same sample (counter-rotated so it is upright on screen). Hard cut = no double image. */
+html.s3v7 .s3-port{position:relative}
+.s3-land{display:block;position:absolute;left:50%;top:50%;width:var(--s3-lh,528px);height:var(--s3-lwid,302px);
+  transform:translate(-50%,-50%) rotate(-90deg);opacity:0;
+  background:var(--bg,#0c1220);color:var(--fg,#fff);overflow:hidden;pointer-events:none}
+html:not(.s3v7) .s3-land{display:none}
+
+/* ---- scroll wiring (compositor-friendly properties only). Keyframes named s3-tf-* are written by js/hero3d.js ---- */
+@keyframes s3-op-port{0%,92.4%{opacity:1}92.5%,100%{opacity:0}}
+@keyframes s3-op-land{0%,92.4%{opacity:0}92.5%,100%{opacity:1}}
+@keyframes s3-op-copy{0%{filter:opacity(1);visibility:visible}29.9%{visibility:visible}30%,100%{filter:opacity(0);visibility:hidden}}
+@keyframes s3-op-cap{0%{opacity:1;visibility:visible}6%{opacity:0;visibility:visible}6.1%,100%{opacity:0;visibility:hidden}}
+@keyframes s3-op-cap-m{0%{opacity:1}6%,86%{opacity:0}100%{opacity:1}}
+@keyframes s3-op-cap-t{0%{opacity:1}6%,89.99%{opacity:0}90%,100%{opacity:1}}
+/* s3-op-chat (chat/Contact buttons) is written by js/hero3d.js: it needs px-based stops so the buttons come back after the pin */
+@keyframes s3-op-shadow{0%{opacity:1}100%{opacity:0}}
+@keyframes s3-op-pnote{0%,6%{opacity:0}10%,100%{opacity:1}}
+@keyframes s3-op-pnote-m{0%,6%{opacity:0}10%,89.99%{opacity:1}90%,100%{opacity:0}}   /* v10 QC: tablets <=960 px, the pinned note leaves as the caption returns */
+@keyframes s3-op-ring{0%{opacity:0}40%,100%{opacity:1}}
+
+@supports (animation-timeline:scroll()){
+  @media (prefers-reduced-motion:no-preference){
+    html.s3v7 .s3-stage{animation-name:s3-tf-stage}
+    html.s3v7 .s3-device{animation-name:s3-tf-device}
+    html.s3v7 .s3-stage::before{animation-name:s3-op-shadow}
+    html.s3v7 .s3-device::after{animation-name:s3-op-ring}
+    html.s3v7 .s3-port{animation-name:s3-op-port}
+    html.s3v7 .s3-land{animation-name:s3-tf-land,s3-op-land}
+    html.s3v7 .hero-copy{animation-name:s3-op-copy}
+    html.s3v7 .s3-cap{animation-name:s3-op-cap}
+    html.s3v7 .s3-pin-note{animation-name:s3-op-pnote}
+    html.s3v7 .chat,html.s3v7 .float-cta{animation-name:s3-op-chat}
+    html.s3v7 .s3-stage,html.s3v7 .s3-device,html.s3v7 .s3-stage::before,html.s3v7 .s3-device::after,    html.s3v7 .s3-port,html.s3v7 .s3-land,html.s3v7 .hero-copy,html.s3v7 .s3-cap,html.s3v7 .s3-pin-note,html.s3v7 .chat,html.s3v7 .float-cta{
+      animation-duration:auto;animation-timing-function:linear;animation-fill-mode:both;
+      animation-timeline:scroll(root block);animation-range:var(--s3-rs,0px) var(--s3-re,1px)}
+    html.s3v7 .chat,html.s3v7 .float-cta{animation-range:var(--s3-rs,0px) var(--s3-ce,var(--s3-re,1px))}
+  }
 }
-@media (prefers-reduced-motion:no-preference) and (max-width:960px){
-  .s3.s3-armed:not(.s3-in) .s3-device{transform:translateY(5px) rotateY(-11deg) rotateX(2deg) scale(.98)}
-  .s3.s3-armed:not(.s3-in) .s3-stage::before{transform:translate(50px,50px) scale(.98)}
-  .s3.s3-in .s3-device{animation:s3settle6 1.6s cubic-bezier(.22,.61,.36,1) both}
-  .s3.s3-in .s3-stage::before{animation:s3shadowsettle6 1.6s cubic-bezier(.22,.61,.36,1) both}
-  /* triggered on load (phone already ~30% on screen, e.g. 390x844): keep the spec's 1 s delay after the fade */
-  .s3.s3-in.s3-delay .s3-device,.s3.s3-in.s3-delay .s3-stage::before{animation-delay:1s}
+@media (max-width:960px){
+  @supports (animation-timeline:scroll()){
+    @media (prefers-reduced-motion:no-preference){
+      /* phones: the caption has free space under the landscape phone, so it returns at the end (the disclosure stays visible) */
+      html.s3v7 .s3-cap{animation-name:s3-op-cap-m}
+      html.s3v7 .s3-pin-note{animation-name:s3-op-pnote-m}
+      html.s3v7.s3-mob .s3-cap{animation-name:s3-op-cap-t}   /* v10: tablet caption returns only after the pinned note has gone (90%) */
+    }
+  }
 }
+/* disclosure repeated in the strip under the nav (Human Touch P1-3): the sample caption below the phone is covered once the phone turns,
+   so the same QC-passed line is pinned at the top of the sticky block (added by js/hero3d.js, same text as .s3-cap). Hidden at rest. */
+.s3-pin-note,.s3-pin-foot{display:none}
+html.s3v7 .s3-pin-note{display:block;position:absolute;left:0;right:0;top:6px;margin:0;text-align:center;
+  font:500 12px/16px Inter,sans-serif;letter-spacing:.02em;color:#aab4c6;pointer-events:none;opacity:0;z-index:3}
+
+/* zoom mode (portrait phones < 700 px wide): no turn. The phone pins, grows 1.0 to 1.25 on its own screen and its 3D angle eases flat;
+   the caption rides under it and stays visible the whole time, so there is no pinned note and no screen swap. */
+@supports (animation-timeline:scroll()){
+  @media (prefers-reduced-motion:no-preference){
+    html.s3v7.s3-zoom .s3-port,html.s3v7.s3-zoom .s3-land,html.s3v7.s3-zoom .hero-copy,html.s3v7.s3-zoom .s3-stage::before{animation:none}
+    html.s3v7.s3-zoom .s3-cap{animation-name:s3-tf-cap}
+  }
+}
+html.s3v7.s3-zoom .s3-land{display:none}
+
+/* landscape screen layout: a real wide website, not a stretched portrait one */
+.s3-lw{position:absolute;inset:0;display:flex;flex-direction:column;font-family:Inter,sans-serif}
+.s3-lw-top{display:flex;justify-content:space-between;align-items:center;padding:3.2cqh 4cqw;font:700 4.6cqh var(--head);letter-spacing:.02em;flex:none}
+.s3-lw-top i{font-style:normal;background:var(--pk);color:var(--btnfg);font:700 3.6cqh Inter,sans-serif;padding:1.6cqh 3cqw;border-radius:999px}
+.s3-lw-main{flex:1;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);min-height:0}
+.s3-lw-copy{display:flex;flex-direction:column;justify-content:center;padding:0 3cqw 4cqh 4.5cqw;min-width:0}
+.s3-lw-copy h3{margin:0;font:700 11cqh/1.05 var(--head);letter-spacing:-.02em;text-transform:uppercase}
+.s3-lw-copy p{margin:2.4cqh 0 4cqh;font-size:4.4cqh;line-height:1.4;color:var(--mut,#c5cedc)}
+.s3-lw-copy .ph-btn{display:inline-block;align-self:flex-start;padding:2.6cqh 5cqw;font-size:4.6cqh;border-radius:2.4cqh}
+.s3-lw-chips{display:flex;flex-wrap:wrap;gap:1.6cqh 1.6cqw;margin-top:4cqh}
+.s3-lw-chips span{background:var(--card,#161f33);border-radius:2cqh;padding:1.6cqh 2.4cqw;font:600 3.8cqh Inter,sans-serif;display:flex;align-items:center;gap:1.2cqw}
+.s3-lw-chips span::before{content:"";width:1.6cqh;height:1.6cqh;border-radius:50%;background:var(--pk);flex:none}
+.s3-lw-photo{position:relative;overflow:hidden;min-height:0}
+.s3-lw-photo img{width:100%;height:100%;object-fit:cover;object-position:30% 55%;display:block}
+.s3-lw-photo::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg,#0c1220) 0%,rgba(12,18,32,0) 28%);z-index:1}
+.s3-lw{container-type:size}
+/* wide-and-short landscape screens (phones): slightly bigger small type so the example stays readable at ~0.6 scale */
+@container (min-aspect-ratio:2.3/1){
+  .s3-lw-main{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
+  .s3-lw-top{font-size:6.6cqh}.s3-lw-top i{font-size:5.2cqh}
+  .s3-lw-copy h3{font-size:11.5cqh;text-wrap:balance}.s3-lw-copy p{font-size:5.8cqh;margin:2cqh 0 3.4cqh}
+  .s3-lw-copy .ph-btn{font-size:5.8cqh;padding:2.2cqh 4.5cqw}
+  .s3-lw-chips{margin-top:3.2cqh;gap:1.2cqh 1.1cqw;flex-wrap:nowrap}.s3-lw-chips span{font-size:4.8cqh;padding:1.4cqh 1.3cqw;white-space:nowrap}
+}
+
+/* v9 Human Touch P2-2: on desktop the pinned disclosure sits in the strip at the BOTTOM of the pinned hero, so it stays on screen after the pin lets go */
+@media (min-width:961px){html.s3v7 .s3-pin-note{top:calc(100vh - var(--nav-h,68px) - 34px)}}
+/* v9 Human Touch P3-1: 10 px of air between the nav and the phone's top edge in zoom mode */
+html.s3-zoom .hero-visual{top:calc(var(--nav-h,68px) + 10px)}
+/* v9 plumber photo swap (Unsplash c314Gh8dXAo): keep the hand and the trap in frame */
+.s3 .ph-hero img{object-position:24% 50%}   /* v10.2 HT P3-b: 24% clears the cheek sliver at 414/430 */
+/* was: 30% 50% */   /* v10 HT P2-4: was 58%, which cut the man's face at the right edge */
+
+/* v9 QC A: fixed disclosure pill (desktop only, created by js/hero3d.js). JS sets its opacity: it shows only while the pinned note is covered by the next section. */
+html.s3v7 .s3-pin-foot{display:block;position:fixed;left:50%;top:calc(100vh - 42px);margin:0;transition:opacity .25s;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);padding:6px 12px;border-radius:999px;background:rgba(12,18,32,.92);color:#c5cedc;font:500 12px/1.3 Inter,sans-serif;text-align:center;pointer-events:none;z-index:30;opacity:0}
