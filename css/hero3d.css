@@ -62,3 +62,31 @@
 }
 @media (min-width:1280px){.s3-cap{width:calc(var(--pw) - 72px);margin-left:calc(clamp(0px,2vw,24px) + 12px)}}
 @media (max-width:340px){.s3 .ph-top b{font-size:10px;letter-spacing:-.01em}.s3 .ph-top{padding:9px 7px}}
+
+/* v6 (PREVIEW ONLY): one-time settle, Human Touch v6 spec (Dec 8, 2026). No loop, no @property, no overshoot.
+   Desktop (>=961px, phone visible on load): after the 1 s fade-in the phone settles from
+   translateY(5px) rotateY(-11deg) rotateX(2deg) scale(.98) to rest (rotateY -5deg, scale 1) over 1.6 s,
+   cubic-bezier(.22,.61,.36,1), fill both. The cast shadow settles from translate(50px,50px) scale(.98).
+   Phones/tablets (<=960px): the hero phone starts below the fold, so CSS alone shows the rest pose.
+   js/hero3d.js adds .s3-armed (holds the start pose, below the fold) and then .s3-in once the phone is
+   ~30% visible, which runs the same settle once. No JS, JS failure or reduced motion = rest pose. */
+@keyframes s3settle6{
+  from{transform:translateY(5px) rotateY(-11deg) rotateX(2deg) scale(.98)}
+  to{transform:translateY(0) rotateY(-5deg) rotateX(2deg) scale(1)}
+}
+@keyframes s3shadowsettle6{
+  from{transform:translate(50px,50px) scale(.98)}
+  to{transform:translate(22px,28px) scale(1)}
+}
+@media (prefers-reduced-motion:no-preference) and (min-width:961px){
+  .s3-device{animation:s3settle6 1.6s cubic-bezier(.22,.61,.36,1) 1s both}
+  .s3-stage::before{animation:s3shadowsettle6 1.6s cubic-bezier(.22,.61,.36,1) 1s both}
+}
+@media (prefers-reduced-motion:no-preference) and (max-width:960px){
+  .s3.s3-armed:not(.s3-in) .s3-device{transform:translateY(5px) rotateY(-11deg) rotateX(2deg) scale(.98)}
+  .s3.s3-armed:not(.s3-in) .s3-stage::before{transform:translate(50px,50px) scale(.98)}
+  .s3.s3-in .s3-device{animation:s3settle6 1.6s cubic-bezier(.22,.61,.36,1) both}
+  .s3.s3-in .s3-stage::before{animation:s3shadowsettle6 1.6s cubic-bezier(.22,.61,.36,1) both}
+  /* triggered on load (phone already ~30% on screen, e.g. 390x844): keep the spec's 1 s delay after the fade */
+  .s3.s3-in.s3-delay .s3-device,.s3.s3-in.s3-delay .s3-stage::before{animation-delay:1s}
+}
