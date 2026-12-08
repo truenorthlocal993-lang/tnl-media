@@ -1,0 +1,264 @@
+/* True North Local: "Try your look, live." customizer. Loaded after styles.css.
+   Own class names (tyl-*) so none of the older lookbook rules apply to it. */
+
+#design.tyl{padding:clamp(56px,7vw,96px) 0 clamp(64px,8vw,104px);background:#f5f6f8!important;border-top:1px solid #e2e8f0}
+#design.tyl h2{margin:0 0 12px}
+#design .tyl-lede{max-width:40em;margin:0 0 clamp(24px,3vw,36px);color:#475569!important}
+
+.tyl-grid{display:flex;flex-direction:column}
+.tyl-ctl{background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:6px 18px 20px;min-width:0}
+.tyl-stage{min-width:0;order:-1}
+
+/* ---------- tabs ---------- */
+.tyl-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid #e2e8f0;margin:0 -18px 20px;padding:0 10px}
+#design .tyl-tab{appearance:none;-webkit-appearance:none;background:none!important;border:0!important;border-bottom:2px solid transparent!important;border-radius:0;margin:0 0 -1px;padding:0 4px;min-height:52px;font:600 14px/1 var(--sans,Inter,sans-serif);color:#64748b!important;cursor:pointer}
+#design .tyl-tab:hover{color:#0f172a!important}
+#design .tyl-tab[aria-selected="true"]{color:#0f172a!important;border-bottom-color:#c44e18!important}
+.tyl-panel[hidden]{display:none}
+.tyl-panel{display:grid;gap:22px}
+
+/* ---------- fields ---------- */
+.tyl-set{border:0;margin:0;padding:0;min-width:0}
+.tyl-set legend{padding:0;margin:0 0 10px;font:600 13px/1.2 var(--sans,Inter,sans-serif);color:#0f172a;letter-spacing:.01em}
+.tyl-field{min-width:0}
+#design .tyl-field label{display:block;margin:0 0 8px;font:600 13px/1.2 var(--sans,Inter,sans-serif)!important;color:#0f172a!important}
+#design .tyl-field label span{font-weight:400;color:#64748b}
+#design .tyl-field input{display:block;width:100%;min-height:48px;padding:12px 14px;border-radius:12px;font:500 16px/1.3 var(--sans,Inter,sans-serif);background:#fff!important;color:#0f172a!important;border:1px solid #cbd5e1!important;box-shadow:none}
+#design .tyl-field input::placeholder{color:#64748b;opacity:1}
+#design .tyl-field input:focus{border-color:#0f172a!important}
+.tyl-two{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:560px){.tyl-two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+#design .tyl-note{margin:10px 0 0;min-height:1.5em;font-size:14px;line-height:1.5;color:#475569!important}
+
+/* ---------- option cards (real radio inputs, visually hidden but focusable) ---------- */
+#design .tyl-opt{position:relative;display:block;margin:0;cursor:pointer;color:#0f172a!important;font-family:var(--sans,Inter,sans-serif)!important}
+.tyl-opt input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:1}
+#design .tyl-opt input{min-height:0}
+.tyl-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;height:100%;padding:10px 6px;border:1px solid #dbe2ea;border-radius:12px;background:#fff;text-align:center}
+.tyl-opt:hover .tyl-card{border-color:#94a3b8}
+.tyl-opt input:checked + .tyl-card{border-color:#0f172a;box-shadow:0 0 0 1px #0f172a;background:#fff}
+.tyl-opt input:focus-visible + .tyl-card{outline:2px solid #c44e18;outline-offset:2px}
+.tyl-lab{font:600 12.5px/1.2 var(--sans,Inter,sans-serif);color:#0f172a}
+.tyl-face{display:flex;align-items:center;justify-content:center;min-height:30px;color:#0f172a}
+
+.tyl-trades{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tyl-trade .tyl-card{min-height:76px}
+.tyl-trade .tyl-lab{font-size:12px}
+@media(min-width:900px){.tyl-trades{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:1100px){.tyl-trades{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+.tyl-styles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tyl-style .tyl-card{padding:8px 8px 10px}
+.tyl-style .tyl-face{display:block;width:100%;min-height:0}
+.tyl-mini{position:relative;display:block;width:100%;height:46px;border-radius:calc(var(--mr) + 2px);background:var(--mb);border:1px solid rgba(15,23,42,.12);overflow:hidden}
+.tyl-mini i{position:absolute;left:0;right:0;top:0;height:11px;background:var(--mn);border-bottom:1px solid rgba(15,23,42,.1)}
+.tyl-mini b{position:absolute;left:8px;top:18px;width:46%;height:5px;border-radius:3px;background:rgba(15,23,42,.55)}
+.tyl-mini u{position:absolute;left:8px;top:30px;width:22px;height:8px;border-radius:calc(var(--mr) / 2);background:#c44e18}
+
+.tyl-fonts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tyl-aa{font-size:26px;line-height:1;color:#0f172a}
+
+.tyl-colors{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px 6px;justify-items:center}
+@media(max-width:420px){.tyl-colors{grid-template-columns:repeat(5,minmax(0,1fr))}}
+#design .tyl-sw{position:relative;display:block;width:40px;height:40px;margin:0;cursor:pointer}
+.tyl-sw input{position:absolute;inset:-4px;width:calc(100% + 8px);height:calc(100% + 8px);margin:0;opacity:0;cursor:pointer;z-index:1}
+.tyl-dot{display:block;width:40px;height:40px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(15,23,42,.18)}
+.tyl-dot-custom{background:radial-gradient(circle,var(--c) 0 36%,transparent 38%),conic-gradient(#e23d3d,#f4c430,#2f9e5b,#12b5ad,#2f6bff,#7c4dff,#ec5a8b,#e23d3d)}
+.tyl-sw input:checked + .tyl-dot{box-shadow:0 0 0 2px #fff,0 0 0 4px #0f172a}
+.tyl-sw input:focus-visible + .tyl-dot{outline:2px solid #c44e18;outline-offset:5px}
+.tyl-sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tyl-custom{display:flex;align-items:center;gap:12px;margin-top:16px}
+#design .tyl-custom label{margin:0;font:600 13px/1 var(--sans,Inter,sans-serif)!important;color:#0f172a!important}
+#design .tyl-custom input[type=color]{width:52px;height:44px;padding:3px;border-radius:10px;background:#fff!important;border:1px solid #cbd5e1!important;cursor:pointer}
+.tyl-custom output{font:500 14px/1 ui-monospace,Menlo,monospace;color:#475569;text-transform:uppercase}
+
+.tyl-seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tyl-segopt .tyl-card{min-height:46px}
+.tyl-segopt .tyl-face{display:none}
+.tyl-segopt .tyl-lab{font-size:14px}
+
+.tyl-layouts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tyl-lay{position:relative;display:block;width:44px;height:58px;border-radius:7px;border:1.5px solid #94a3b8;background:#fff;overflow:hidden}
+.tyl-lay i,.tyl-lay b,.tyl-lay u{position:absolute;display:block}
+.tyl-lay i{background:#cbd5e1}
+.tyl-lay b{height:4px;border-radius:2px;background:#475569}
+.tyl-lay u{height:6px;width:16px;border-radius:3px;background:#c44e18;text-decoration:none}
+.tyl-lay-photo i{inset:0;background:#94a3b8}.tyl-lay-photo b{left:5px;top:30px;width:28px;background:#fff}.tyl-lay-photo u{left:5px;top:42px}
+.tyl-lay-split i{left:0;right:0;top:0;height:26px}.tyl-lay-split b{left:5px;top:33px;width:28px}.tyl-lay-split u{left:5px;top:44px}
+.tyl-lay-centered b{left:8px;top:8px;width:26px}.tyl-lay-centered u{left:13px;top:18px}.tyl-lay-centered i{left:6px;right:6px;top:32px;height:20px;border-radius:3px}
+.tyl-shapes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tyl-shp{display:block;width:56px;height:24px;background:#0f172a}
+
+/* ---------- stage + phone ---------- */
+.tyl-cap{display:none;margin:0 0 14px;text-align:center;font:600 12px/1 var(--mono,ui-monospace,monospace);letter-spacing:.1em;text-transform:uppercase;color:#64748b}
+.tyl-stage{--tw:262px;position:sticky;top:var(--nav-h,68px);z-index:20;background:#f5f6f8;margin:0 -20px 18px;padding:10px 20px 0;height:clamp(240px,36vh,300px);overflow:hidden;border-bottom:1px solid #e2e8f0}
+.tyl-stage::after{content:"";position:absolute;left:0;right:0;bottom:0;height:46px;background:linear-gradient(rgba(245,246,248,0),#f5f6f8 92%);pointer-events:none}
+.tyl-device{width:var(--tw);margin:0 auto;aspect-ratio:9/17.6;background:#05070d;border-radius:calc(var(--tw)*.13);padding:calc(var(--tw)*.035);font-size:calc(var(--tw)/20);box-shadow:0 18px 40px rgba(15,23,42,.22)}
+.tyl-screen{--bg:#f5f6f8;--card:#fff;--nav:#0b1220;--navink:#fff;--ink:#0f172a;--mut:#475569;--line:rgba(15,23,42,.12);--ac:#e8672c;--acink:#fff;--r:14px;--br:10px;--hf:Manrope,Inter,sans-serif;--bf:Inter,sans-serif;--hw:800;--hs:1;--up:1;--ib1:#201a1c;--ib2:#6a3a23;
+  position:relative;display:flex;flex-direction:column;height:100%;overflow:hidden;border-radius:calc(var(--tw)*.1);background:var(--bg);color:var(--ink);font-family:var(--bf)}
+.tyl-screen *{box-sizing:border-box}
+.tyl-nav{flex:none;display:flex;align-items:center;justify-content:space-between;gap:.6em;height:3.2em;padding:0 1em;background:var(--nav);color:var(--navink)}
+.tyl-screen[data-navline="1"] .tyl-nav{border-bottom:1px solid var(--line)}
+.tyl-biz{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:var(--hw) .95em/1.2 var(--hf);letter-spacing:-.005em}
+.tyl-navcta{flex:none;padding:.5em .85em;border-radius:var(--br);background:var(--ac);color:var(--acink);font:700 .7em/1.1 var(--bf);white-space:nowrap}
+.tyl-hero{flex:none;display:flex;flex-direction:column;position:relative}
+.tyl-media{position:relative;overflow:hidden;background:var(--ib1);flex:none}
+.tyl-media img{display:block;width:100%;height:100%;object-fit:cover}
+.tyl-iconpanel{display:grid;place-items:center;width:100%;height:100%;background:linear-gradient(140deg,var(--ib1),var(--ib2));color:rgba(255,255,255,.92)}
+.tyl-iconpanel svg{width:26%;height:auto;stroke-width:1.3}
+.tyl-copy{position:relative;padding:1.2em 1.2em .9em}
+.tyl-eyebrow{margin:0 0 .5em;font:500 .8em/1.3 var(--bf);color:var(--mut);overflow-wrap:anywhere}
+.tyl-eyebrow[hidden],.tyl-call[hidden]{display:none}
+.tyl-h{font:var(--hw) calc(1.72em*var(--hs)*var(--up))/1.14 var(--hf);letter-spacing:-.012em;color:var(--ink);overflow-wrap:anywhere}
+.tyl-screen[data-upper="1"] .tyl-h{text-transform:uppercase;letter-spacing:.005em}
+.tyl-sub{margin:.65em 0 1.05em;font:400 .88em/1.45 var(--bf);color:var(--mut)}
+.tyl-btn{display:inline-flex;align-items:center;justify-content:center;min-height:2.8em;padding:0 1.6em;border:2px solid var(--ac);border-radius:var(--br);background:var(--ac);color:var(--acink);font:700 .88em/1 var(--bf)}
+.tyl-screen[data-btn="outline"] .tyl-btn{background:transparent;color:var(--ink)}
+.tyl-call{margin-top:.85em;font:600 .78em/1.3 var(--bf);color:var(--mut);overflow-wrap:anywhere}
+.tyl-svc{flex:none;list-style:none;margin:0;padding:.55em 1.2em 1em;display:grid;gap:.5em}
+.tyl-svc li{display:flex;align-items:center;gap:.7em;padding:.75em .9em;border-radius:min(var(--r),.9em);background:var(--card);border:1px solid var(--line);font:600 .82em/1.2 var(--bf);color:var(--ink)}
+.tyl-svc i{flex:none;width:.6em;height:.6em;border-radius:50%;background:var(--ac)}
+
+/* layouts */
+.tyl-screen[data-layout="split"] .tyl-media{height:10.2em}
+.tyl-screen[data-layout="centered"] .tyl-copy{order:1;text-align:center;padding:1.3em 1.2em 1em}
+.tyl-screen[data-layout="centered"] .tyl-media{order:2;height:8.6em;margin:0 1.2em;border-radius:var(--r)}
+.tyl-screen[data-layout="photo"] .tyl-hero{min-height:20.5em;justify-content:flex-end}
+.tyl-screen[data-layout="photo"] .tyl-media{position:absolute;inset:0}
+.tyl-screen[data-layout="photo"] .tyl-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,8,15,.1) 0%,rgba(5,8,15,.55) 42%,rgba(5,8,15,.9) 100%)}
+.tyl-screen[data-layout="photo"] .tyl-iconpanel{align-items:start;padding-top:2.2em}
+.tyl-screen[data-layout="photo"] .tyl-iconpanel svg{width:20%}
+.tyl-screen[data-layout="photo"] .tyl-copy{padding:6em 1.2em 1.2em}
+.tyl-screen[data-layout="photo"] .tyl-h{color:#fff}
+.tyl-screen[data-layout="photo"] .tyl-sub,.tyl-screen[data-layout="photo"] .tyl-call{color:rgba(255,255,255,.88)}
+.tyl-screen[data-layout="photo"] .tyl-eyebrow{color:rgba(255,255,255,.8)}
+.tyl-screen[data-layout="photo"][data-btn="outline"] .tyl-btn{color:#fff}
+
+/* smooth updates, only when motion is welcome */
+@media (prefers-reduced-motion:no-preference){
+  .tyl-screen,.tyl-nav,.tyl-navcta,.tyl-btn,.tyl-svc li,.tyl-svc i,.tyl-h,.tyl-sub,.tyl-eyebrow,.tyl-call,.tyl-media{transition:background-color .28s ease,color .28s ease,border-color .28s ease,border-radius .28s ease,height .28s ease}
+  .tyl-tab,.tyl-card,.tyl-dot{transition:border-color .18s ease,box-shadow .18s ease,color .18s ease}
+  .tyl-media img,.tyl-iconpanel{animation:tylfade .32s ease-out both}
+  @keyframes tylfade{from{opacity:0}to{opacity:1}}
+}
+
+/* download + order */
+.tyl-foot{display:grid;gap:12px;justify-items:start;margin-top:26px}
+#design .tyl-dl{width:auto!important;max-width:100%;margin:0}
+#design .tyl-fine{margin:0;max-width:44em;font-size:13px;line-height:1.5;color:#475569!important}
+#design .lk-order{margin-top:28px;display:grid;gap:12px;justify-items:start}
+#design .lk-order small{display:block;max-width:46em;font-size:13.5px;line-height:1.55;color:#475569!important}
+#design .lk-order small b{color:#0f172a}
+
+/* desktop: controls left, phone right (sticky) */
+@media(min-width:900px){
+  .tyl-stage{order:0}
+  /* panels share one cell so the card keeps the height of the tallest tab and nothing below it jumps */
+  .tyl-panels{display:grid}
+  .tyl-panels > .tyl-panel{grid-area:1/1;align-content:start}
+  .tyl-panels > .tyl-panel[hidden]{display:grid;visibility:hidden}
+  .tyl-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,380px);gap:clamp(32px,5vw,64px);align-items:start}
+  .tyl-ctl{padding:6px 24px 26px}
+  .tyl-tabs{margin:0 -24px 22px;padding:0 14px}
+  .tyl-stage{--tw:min(320px,calc((100vh - 200px)*.49));position:sticky;top:96px;z-index:1;height:auto;margin:0;padding:0;overflow:visible;background:none;border:0}
+  .tyl-stage::after{display:none}
+  .tyl-cap{display:block}
+  .tyl-device{box-shadow:0 30px 60px rgba(15,23,42,.22)}
+  .tyl-colors{grid-template-columns:repeat(7,minmax(0,1fr))}
+}
+@media(min-width:900px) and (max-height:620px){.tyl-stage{--tw:250px}}
+@media(max-width:899px){
+  #design.tyl{padding-bottom:96px}
+  .tyl-device{box-shadow:none}
+}
+@media(max-width:380px){
+  .tyl-ctl{padding:4px 14px 18px}
+  .tyl-tabs{margin:0 -14px 18px;padding:0 6px}
+  .tyl-trades{gap:6px}
+  .tyl-lab{font-size:12px}
+}
+/* HT proposed: stronger scrim so the tagline and subline stay readable on bright photos */
+.tyl-screen[data-layout="photo"] .tyl-media::after{background:linear-gradient(180deg,rgba(5,8,15,.3) 0%,rgba(5,8,15,.72) 34%,rgba(5,8,15,.92) 100%)}
+.tyl-screen[data-layout="photo"] .tyl-eyebrow{color:rgba(255,255,255,.94)}
+/* HT proposed */
+@media(max-width:899px){
+ .tyl-stage{--tw:230px;height:clamp(268px,38vh,300px)}
+ .tyl-screen[data-layout="split"] .tyl-media{height:4.6em}
+ .tyl-screen[data-layout="centered"] .tyl-media{height:6em}
+ .tyl-screen[data-layout="photo"] .tyl-hero{min-height:13em}
+ .tyl-screen[data-layout="photo"] .tyl-copy{padding-top:3em}
+ .tyl-stage::after{height:30px}
+ .tyl-screen[data-layout="photo"] .tyl-media::after{background:linear-gradient(180deg,rgba(5,8,15,.4) 0%,rgba(5,8,15,.8) 30%,rgba(5,8,15,.93) 100%)}
+}
+
+/* ---------- Round 5 (Human Touch v1 audit, Dec 8 2026) ---------- */
+/* P2-7 swatches 44x44 */
+#design .tyl-sw{width:44px;height:44px}
+.tyl-dot{width:44px;height:44px}
+/* P2-14 Order button at least 48px tall (was 42 at 768) */
+#design .lk-order .btn{min-height:48px}
+/* P2-8 landscape phones and short screens: unpin the preview so the controls get the screen */
+@media(max-width:899px) and (max-height:560px){
+  .tyl-stage{position:static;height:auto;padding-bottom:12px}
+  .tyl-stage::after{display:none}
+}
+/* P2-9 keep focused controls from sitting under the pinned preview */
+@media(max-width:899px){
+  .tyl-ctl input,.tyl-ctl .tyl-tab,.tyl-opt{scroll-margin-top:384px}
+}
+/* P2-6 one structural difference per style (data-style is set on the screen in draw()) */
+.tyl-screen[data-style="industrial"] .tyl-svc li{border-left:4px solid var(--ac);border-radius:0}
+.tyl-screen[data-style="minimal"] .tyl-svc li{background:transparent;border-width:0 0 1px;border-radius:0}
+.tyl-screen[data-style="fresh"] .tyl-media{border-radius:0 0 28px 28px}
+.tyl-screen[data-style="fresh"][data-layout="centered"] .tyl-media{border-radius:28px}
+.tyl-screen[data-style="elegant"] .tyl-h::before{content:"";display:block;width:2.4em;height:1px;background:var(--ac);margin:0 auto .8em}
+.tyl-screen[data-style="elegant"][data-layout="split"] .tyl-h::before,
+.tyl-screen[data-style="elegant"][data-layout="photo"] .tyl-h::before{margin-left:0;margin-right:0}
+.tyl-screen[data-style="warm"][data-layout="split"] .tyl-media{margin:1em 1.2em 0;border-radius:20px}
+/* P2-6 style tiles show each style's heading font */
+.tyl-mini em{position:absolute;left:8px;top:16px;font:var(--mhw) 20px/1 var(--mh);font-style:normal;color:rgba(15,23,42,.8);letter-spacing:-.01em}
+.tyl-mini u{left:auto;right:8px;top:23px}
+/* Round 5: keep a 4th service row visible inside the phone (Warm inset photo takes extra height) */
+@media(min-width:900px){
+  .tyl-screen[data-style="warm"][data-layout="split"] .tyl-media{height:9em}
+}
+
+/* Round 7 (HT v2): 360x640-class phones. Keeps the main button above the pinned-stage fade in Split, including Warm. */
+@media (max-width:899px) and (max-height:700px){
+  .tyl-screen[data-layout="split"] .tyl-media{height:4.2em}
+  .tyl-screen[data-style="warm"][data-layout="split"] .tyl-media{height:3.6em;margin-top:.5em}
+}
+/* Round 7 (verification of the HT v2 fix above): on 360x640 the Elegant/Plumber (+14.5px) and Bold/Roofer (+9.7px) split buttons still sat in the fade.
+   Tighten the copy spacing in Split on short upright phones, and shrink the Elegant rule gap, so every style and trade clears the fade. */
+@media (max-width:899px) and (max-height:760px) and (orientation:portrait){
+  .tyl-screen[data-layout="split"] .tyl-copy{padding-top:.8em}
+  .tyl-screen[data-layout="split"] .tyl-sub{margin-top:.4em;margin-bottom:.6em}
+  .tyl-screen[data-style="elegant"][data-layout="split"] .tyl-h::before{margin-bottom:.3em}
+}
+
+/* Round 9 (Human Touch round 8 FAIL: pest photo reads as disinfection): Pest control uses the existing tinted icon panel instead of a photo.
+   On phones and tablets the preview phone is small, and in the Photo layout the icon sat behind the headline. Shrink it and move it to the top
+   so it sits in the gap above the headline. Only applies when the trade has no photo (data-photo="0"). */
+@media (max-width:899px){
+  .tyl-screen[data-photo="0"][data-layout="photo"] .tyl-iconpanel{padding-top:.3em}
+  .tyl-screen[data-photo="0"][data-layout="photo"] .tyl-iconpanel svg{width:11%}
+}
+
+/* Round 11: Human Touch Pest Photo-layout fix */
+/* HT round 9 proposal. Add at the end of css/customizer.css.
+   Photo layout with no photo (Pest): the photo scrim only muddies a flat tint. Drop it and make the icon white and bigger on phones/tablets. */
+.tyl-screen[data-photo="0"][data-layout="photo"] .tyl-media::after{background:none}
+.tyl-screen[data-photo="0"] .tyl-iconpanel{color:#fff}
+@media (max-width:899px){
+  .tyl-screen[data-photo="0"][data-layout="photo"] .tyl-iconpanel{padding-top:1.1em}
+  .tyl-screen[data-photo="0"][data-layout="photo"] .tyl-iconpanel svg{width:17%}
+}
+
+/* Round 12: Human Touch icon-overlap fix (phones/tablets) */
+/* HT round 11 correction. Append at the end of css/customizer.css.
+   Round 11 made the Photo-layout Pest icon 36px on phones/tablets and moved it down (padding-top 1.1em); it now overlaps the headline by 4-14px.
+   Restore the Round 9 size and position (24px, .3em). The scrim stays off and the icon stays white, so it is bright and clear of the headline. */
+@media (max-width:899px){
+  .tyl-screen[data-photo="0"][data-layout="photo"] .tyl-iconpanel{padding-top:.3em}
+  .tyl-screen[data-photo="0"][data-layout="photo"] .tyl-iconpanel svg{width:11%}
+}
